@@ -1,0 +1,142 @@
+/* Contact page only. Nav, buttons, message section and footer come from style.css */
+
+/* Keep the contact hero and message form over the same fixed image while scrolling. */
+.ct-wrap { position: relative; isolation: isolate; background: radial-gradient(ellipse at 50% 25%, #8b1e32, var(--bg) 70%) }
+.ct-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; clip-path: inset(0); pointer-events: none }
+.ct-bg img { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100svh; object-fit: cover; object-position: center; filter: brightness(.5) }
+.ct-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(44, 7, 16, .25), rgba(44, 7, 16, .65)) }
+
+/* ===== Hero with contact options ===== */
+.ct-hero {
+  min-height: 68vh;
+  min-height: 68svh;
+  padding: 120px 20px 96px;
+  isolation: isolate;
+  background: none
+}
+
+.ct-hero h1 {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(2.3rem, 5.4vw, 4.5rem);
+  line-height: 1.08
+}
+
+.ct-hero h1 em {
+  font-style: italic;
+  color: var(--text)
+}
+
+.cways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 34px
+}
+
+.cway {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 11px 26px 11px 11px;
+  text-align: left;
+  color: var(--text);
+  border: 1.5px solid rgba(217, 178, 76, .7);
+  border-radius: 99px;
+  background: rgba(60, 10, 22, .62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: transform .25s, background .25s, border-color .25s
+}
+
+.cway:hover {
+  transform: translateY(-4px);
+  border-color: var(--yellow);
+  background: rgba(60, 10, 22, .88)
+}
+
+.cway:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 4px
+}
+
+.ci {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--mustard)
+}
+
+.ci svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: #1a1204;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.cway small {
+  display: block;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  color: var(--yellow)
+}
+
+.cway b {
+  display: block;
+  font-weight: 400;
+  font-size: 1.05rem
+}
+
+/* WhatsApp */
+.cway.wa {
+  background: rgba(60, 10, 22, .62);
+  border-color: rgba(217, 178, 76, .7);
+  color: var(--text)
+}
+
+.cway.wa:hover {
+  background: rgba(60, 10, 22, .88);
+  border-color: rgba(217, 178, 76, .7)
+}
+
+.cway.wa .ci {
+  background: #06210f
+}
+
+.cway.wa .ci svg {
+  stroke: #25D366
+}
+
+.cway.wa small {
+  color: var(--yellow)
+}
+
+.cway.wa:focus-visible {
+  outline-color: #fff
+}
+
+@media (max-width:860px) {
+  .ct-hero {
+    padding: 104px 18px 150px
+  }
+}
+
+@media (max-width:560px) {
+  .cway {
+    width: 100%;
+    border-radius: 22px
+  }
+
+  .cway b {
+    overflow-wrap: anywhere
+  }
+}

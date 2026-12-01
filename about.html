@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About – Tandoori House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html#home" class="logo" aria-label="Tandoori House home">
+      <svg viewBox="0 0 28 34" fill="none" aria-hidden="true">
+        <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
+        <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
+      </svg>
+      <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html#home">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html" class="active" aria-current="page">About</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="hdr-r">
+      <a href="tel:+923001234567" class="ic" aria-label="Call us" title="Call us"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+        </svg></a>
+      <a href="#" class="ic" id="cartBtn" role="button" aria-label="Open cart" aria-haspopup="dialog" aria-expanded="false" title="Cart"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+        </svg><em id="cartCount">0</em></a>
+      <button class="burger" id="open" aria-label="Open menu" aria-expanded="false" aria-controls="side"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="side" id="side" aria-label="Navigation" aria-hidden="true">
+    <button class="close" id="close" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="menu.html">Explore Full Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reservation.html">Reservation</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p><b>Open daily</b> 12 pm – 12 am<br>Call to book: 0300 123 4567</p>
+  </aside>
+
+  <!-- The little cart card -->
+  <div class="cart-pop" id="cartPop" role="dialog" aria-label="Your cart" aria-hidden="true">
+    <div class="cp-head">
+      <h3>Your cart <span class="cp-count" id="cpCount">0</span></h3>
+      <div class="cp-tools">
+        <button class="cp-clear" id="cpClear" type="button">Clear</button>
+        <button class="cp-x" id="cpClose" type="button" aria-label="Close cart">&times;</button>
+      </div>
+    </div>
+    <p class="cp-empty" id="cpEmpty">Your cart is empty. Visit the menu to add a dish.</p>
+    <div class="cp-body" id="cpBody">
+      <ul class="cp-list" id="cpList"></ul>
+      <dl class="cp-sum">
+        <div><dt>Subtotal</dt><dd id="cpSub">Rs 0</dd></div>
+        <div><dt id="cpTaxL">Tax</dt><dd id="cpTax">Rs 0</dd></div>
+        <div class="tot"><dt>Total</dt><dd id="cpTotal">Rs 0</dd></div>
+      </dl>
+      <div class="cp-deal" id="cpDeal">
+        <p id="cpDealMsg"></p>
+        <div class="cp-bar"><i id="cpBar"></i></div>
+      </div>
+      <div class="cp-actions">
+        <button class="btn line" id="cpMore" type="button">+ Add more items</button>
+        <button class="btn solid" id="cpOrder" type="button">Order by email</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero ab-hero" id="top">
+      <img class="hero-bg" src="about-hero2.jfif" alt="" aria-hidden="true" onerror="this.remove()">
+      <div class="hero-in">
+        <span class="tag">About Tandoori House</span>
+        <h1>Where every meal feels like <em>coming home</em></h1>
+        <p class="lead">Born in a family kitchen and fired in clay, we cook with live flame, slow flavour and a seat at the table for everyone who walks in. <b>Come hungry, leave family.</b></p>
+        <div class="cta">
+          <a href="#about" class="btn solid big">Read our story <span class="btn-arrow" aria-hidden="true">↓</span></a>
+          <a href="menu.html" class="btn line big">View menu <span class="btn-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Our story -->
+    <section class="about" id="about">
+      <div class="hist">
+        <small>OUR STORY</small>
+        <h2>Fired in clay, handed down with love</h2>
+        <div class="rule"></div>
+        <p>Our story began in a small family kitchen, where the clay oven was the heart of every gathering. Recipes were
+          passed down by hand, and every spice blend was ground fresh and tasted until it felt right.</p>
+        <p>What started as meals shared with neighbours grew into Tandoori House: a place where the fire is still lit
+          every day, the naan is still slapped onto the tandoor wall by hand, and every guest is treated like family.
+        </p>
+        <p>Today we cook the same way our elders did, with patience, live fire and honest ingredients, so every bite
+          tastes like home.</p>
+        <div class="sign">The Tandoori House family</div>
+        <a href="#reserve" class="btn line">Reserve a table</a>
+      </div>
+      <figure class="about-photo" style="margin:0">
+        <div class="pic"><img src="images/head chef.jpg" alt="Our head chef at the clay oven" onerror="this.remove()">
+        </div>
+        <figcaption>Our head chef</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. How we cook -->
+    <section class="sec light cook" id="cook">
+      <div class="sec-head">
+        <small>HOW WE COOK</small>
+        <h2>Four steps, one <em>honest fire</em></h2>
+        <div class="rule"></div>
+        <p>No shortcuts and no gas ovens. Every plate follows the same slow, smoky path from our kitchen to your table.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <figure class="step-img"><img src="images/cook-marinate.jpg" alt="Meat marinating in yogurt and spices" onerror="this.remove()"><span class="num">01</span></figure>
+          <h3>Marinate overnight</h3>
+          <p>Meat and vegetables rest overnight in yogurt, fresh ginger, garlic and hand-ground spices.</p>
+        </li>
+        <li class="step">
+          <figure class="step-img"><img src="images/cook-fire.jpg" alt="The clay oven burning with live fire" onerror="this.remove()"><span class="num">02</span></figure>
+          <h3>Light the clay oven</h3>
+          <p>The tandoor is lit before service and held at a roaring heat, the secret behind our smoky char.</p>
+        </li>
+        <li class="step">
+          <figure class="step-img"><img src="images/cook-skewer.jpg" alt="Skewers grilling over live coals" onerror="this.remove()"><span class="num">03</span></figure>
+          <h3>Skewer and sear</h3>
+          <p>Everything is skewered by hand and cooked over live coals in minutes, so it stays juicy inside.</p>
+        </li>
+        <li class="step">
+          <figure class="step-img"><img src="images/Roghni Naan.jpg" alt="Fresh naan baked on the tandoor wall" onerror="this.remove()"><span class="num">04</span></figure>
+          <h3>Bake the bread fresh</h3>
+          <p>Naan is rolled to order and slapped onto the tandoor wall, then arrives at your table piping hot.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. The environment -->
+    <section class="sec deep env" id="environment">
+      <div class="sec-head">
+        <small>THE ATMOSPHERE</small>
+        <h2>Where fire meets <em>fellowship</em></h2>
+        <div class="rule"></div>
+        <p>Warm light, the glow of the tandoor and the sound of sizzling skewers. Our dining room is made for long dinners, family celebrations and nights out with friends.</p>
+        <ul class="chips">
+          <li>Family friendly</li>
+          <li>Warm &amp; welcoming</li>
+          <li>Dine in · Takeaway · Delivery</li>
+        </ul>
+      </div>
+      <div class="env-grid">
+        <figure class="e1"><img src="images/oven.jpg" alt="The glowing clay oven" onerror="this.remove()"><figcaption><small>THE HEART</small>The clay oven</figcaption></figure>
+        <figure class="e2"><img src="images/family-hall.jpg" alt="Family tables in the dining room" onerror="this.remove()"><figcaption><small>TOGETHER</small>Family tables</figcaption></figure>
+        <figure class="e3"><img src="evening.jfif" alt="Warm evening lighting" onerror="this.remove()"><figcaption><small>AFTER DARK</small>Warm evenings</figcaption></figure>
+        <figure class="e4"><img src="images/friends_gathering.jpeg" alt="Friends sharing a meal" onerror="this.remove()"><figcaption><small>CELEBRATE</small>Where friends gather</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 5. What we never compromise -->
+    <section class="sec light promise" id="promise">
+      <div class="sec-head">
+        <small>OUR PROMISE</small>
+        <h2>What we will <em>never compromise</em></h2>
+        <div class="rule"></div>
+        <p>Some things are not up for negotiation, no matter how busy the night gets.</p>
+      </div>
+      <div class="vals">
+        <article class="val">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3-1-4 0-6 1-9z" /></svg></div>
+          <h3>Real live fire</h3>
+          <p>Every grill dish is cooked in a traditional clay oven. No shortcuts, no reheating.</p>
+        </article>
+        <article class="val">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 5c0 9-5 15-13 15" /><path d="M5 19c3-5 6-8 10-10" /></svg></div>
+          <h3>Fresh every day</h3>
+          <p>Ingredients are bought and prepared daily, never frozen, so you taste the difference.</p>
+        </article>
+        <article class="val">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16l-1.5 6a3 3 0 0 1-3 2.2h-7a3 3 0 0 1-3-2.2L4 11z" /><path d="M14 11l5-6" /></svg></div>
+          <h3>Hand-ground spices</h3>
+          <p>Our spice blends are ground in small batches, so every dish is fragrant and balanced.</p>
+        </article>
+        <article class="val">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z" /><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" /></svg></div>
+          <h3>A spotless kitchen</h3>
+          <p>Clean surfaces, careful hands and strict hygiene at every step of the cooking.</p>
+        </article>
+      </div>
+      <p class="pledge">If it isn&rsquo;t fresh, it isn&rsquo;t on your plate.</p>
+    </section>
+
+    <!-- 2. Reviews around a centre photo -->
+    <section class="sec deep" id="reviews">
+      <div class="sec-head">
+        <small>WHAT GUESTS SAY</small>
+        <h2>Words from <em>our table</em></h2>
+        <div class="rule"></div>
+        <p>Real flavour, real families and a lot of happy plates.</p>
+      </div>
+      <div class="wall">
+        <div class="wcol left">
+        <figure class="rcard">
+          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Hands down the juiciest chicken tikka I have ever had. The smoky flavour is unreal.</blockquote>
+          <figcaption class="who"><span class="av" aria-hidden="true">U</span><span><b>Usman T.</b><small>Chicken tikka lover</small></span></figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>We celebrated my mother&rsquo;s birthday here and the staff made her feel like family.</blockquote>
+          <figcaption class="who"><span class="av" aria-hidden="true">M</span><span><b>Maryam S.</b><small>Birthday dinner</small></span></figcaption>
+        </figure>
+        </div>
+        <div class="hub">
+          <div class="hub-pic"><img src="images/reviews-center.jpeg" alt="Guests enjoying a meal at Tandoori House" onerror="this.remove()"></div>
+          <span class="hub-badge">★★★★★ Guest favourites</span>
+        </div>
+        <div class="wcol right">
+        <figure class="rcard">
+          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>That garlic naan! Crisp edges, soft inside. We ordered a second basket without thinking.</blockquote>
+          <figcaption class="who"><span class="av" aria-hidden="true">D</span><span><b>Daniyal A.</b><small>Naan fan</small></span></figcaption>
+        </figure>
+        <figure class="rcard">
+          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Great for office lunches. Fast delivery, still piping hot and perfectly spiced.</blockquote>
+          <figcaption class="who"><span class="av" aria-hidden="true">H</span><span><b>Hira N.</b><small>Delivery regular</small></span></figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Leave a review -->
+    <section class="sec light" id="write">
+      <div class="write-wrap">
+        <figure class="write-photo" style="margin:0">
+          <div class="pic"><img src="images/review-form.jpeg" alt="A table set at Tandoori House" onerror="this.remove()"></div>
+          <figcaption>Tell us how we did</figcaption>
+        </figure>
+        <div class="write-card">
+          <small class="wlabel">YOUR VOICE MATTERS</small>
+          <h2>Leave a review</h2>
+          <p class="wsub">Enjoyed your meal? A few kind words help other guests find us and help our team grow.</p>
+          <form id="rform" novalidate>
+            <fieldset class="rate">
+              <legend>Your rating</legend>
+              <div class="stars-in">
+                <input type="radio" name="rating" id="r5" value="5" required><label for="r5" title="5 stars"><span class="sr">5 stars</span>★</label>
+                <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 stars"><span class="sr">4 stars</span>★</label>
+                <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 stars"><span class="sr">3 stars</span>★</label>
+                <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 stars"><span class="sr">2 stars</span>★</label>
+                <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1 star"><span class="sr">1 star</span>★</label>
+              </div>
+              <span class="rate-text" id="rateText" aria-live="polite">Tap a star to rate</span>
+            </fieldset>
+            <label class="fld">Your name<input type="text" name="name" id="rname" required autocomplete="name" placeholder="e.g. Ayesha K."></label>
+            <label class="fld">Your review<textarea name="review" id="rtext" required rows="5" placeholder="What did you love? Tell us about the food, the service and the atmosphere."></textarea></label>
+            <button class="btn solid big" type="submit">Send review <span class="btn-arrow" aria-hidden="true">→</span></button>
+            <p class="rnote" id="rnote" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="sec deep faq" id="faq">
+      <div class="faq-wrap">
+        <div class="faq-side">
+          <small>GOOD TO KNOW</small>
+          <h2>Questions guests <em>often ask</em></h2>
+          <div class="rule"></div>
+          <p>Can&rsquo;t find your answer? We&rsquo;re happy to help, just send us a message.</p>
+          <a href="contact.html" class="btn solid">Ask us anything <span class="btn-arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="faq-list">
+          <details class="q" open>
+            <summary>Do I need to reserve a table?</summary>
+            <p class="a">Walk-ins are always welcome, but we recommend reserving for weekends, family gatherings and groups of six or more. Use the Reserve a table button below or call us on 0300 123 4567.</p>
+          </details>
+          <details class="q">
+            <summary>Can I order takeaway or delivery?</summary>
+            <p class="a">Yes. We offer dine in, takeaway and delivery. Build your order on the Menu page, and larger orders unlock free delivery.</p>
+          </details>
+          <details class="q">
+            <summary>How spicy is your food?</summary>
+            <p class="a">Every dish on the menu shows its spice level: mild, medium or hot. Tell us how you like it and our chefs will happily adjust.</p>
+          </details>
+          <details class="q">
+            <summary>Do you have vegetarian options?</summary>
+            <p class="a">Of course. Try our paneer tikka, palak paneer, daal makhni, chana masala and a basket of fresh naan.</p>
+          </details>
+          <details class="q">
+            <summary>Can you host birthdays or large groups?</summary>
+            <p class="a">Absolutely. Send us your date and number of guests and we will help you plan the table and the menu.</p>
+          </details>
+          <details class="q">
+            <summary>What are your opening hours?</summary>
+            <p class="a">We are open every day from 12 pm to 12 am.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Reserve -->
+    <section class="reserve" id="reserve">
+      <img class="rbg" src="images/reserve-bg.jpg" alt="" aria-hidden="true" onerror="this.remove()">
+      <div class="reserve-box">
+        <small>BOOK A SEAT BY THE FIRE</small>
+        <h2>Reserve your <em>table</em></h2>
+        <p>Birthdays, family dinners or a quiet night out. Tell us when you are coming and we will keep a warm seat ready.</p>
+        <div class="rcta">
+          <a class="btn solid big" href="mailto:hello@tandoorihouse.com?subject=Table%20reservation&body=Name%3A%0APhone%3A%0ADate%3A%0ATime%3A%0ANumber%20of%20guests%3A">Reserve a table <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn line big" href="tel:+923001234567"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>Call 0300 123 4567</a>
+        </div>
+        <span class="rhours">Open daily · 12 pm – 12 am</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ft">
+      <div>
+        <a href="index.html#home" class="logo" aria-label="Tandoori House home">
+          <svg viewBox="0 0 28 34" fill="none" aria-hidden="true">
+            <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
+            <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
+          </svg>
+          <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+        </a>
+        <p>Juicy kebabs, smoky tikka and fresh naan from our traditional clay oven, served with a warm welcome.</p>
+        <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a></div>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li><b>Address</b><br>Gulberg, Lahore, Punjab</li>
+          <li><b>Phone</b><br><a href="tel:+923001234567">0300 123 4567</a></li>
+          <li><b>Email</b><br><a href="mailto:hello@tandoorihouse.com">hello@tandoorihouse.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Opening hours</h4>
+        <ul>
+          <li><b>Every day</b><br>12 pm – 12 am</li>
+          <li>Dine in · Takeaway · Delivery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>&copy; 2026 Tandoori House. All rights reserved.</span><span>Fired in clay, made with
+        love.</span></div>
+  </footer>
+  <script src="cart.js"></script>
+  <script src="about.js"></script>
+
+</body>
+
+</html>

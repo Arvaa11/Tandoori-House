@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menu – Tandoori House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html#home" class="logo" aria-label="Tandoori House home">
+      <svg viewBox="0 0 28 34" fill="none" aria-hidden="true">
+        <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
+        <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
+      </svg>
+      <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html#home">Home</a>
+      <a href="menu.html" class="active" aria-current="page">Menu</a>
+      <a href="about.html">About</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="hdr-r">
+      <a href="tel:+923001234567" class="ic" aria-label="Call us" title="Call us"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+        </svg></a>
+      <a href="#" class="ic" id="cartBtn" role="button" aria-label="Open cart" aria-haspopup="dialog" aria-expanded="false" title="Cart"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+        </svg><em id="cartCount">0</em></a>
+      <button class="burger" id="open" aria-label="Open menu" aria-expanded="false" aria-controls="side"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="side" id="side" aria-label="Navigation" aria-hidden="true">
+    <button class="close" id="close" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="menu.html">Explore Full Menu</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="reservation.html">Reservation</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p><b>Open daily</b> 12 pm – 12 am<br>Call to book: 0300 123 4567</p>
+  </aside>
+
+  <!-- The little cart card -->
+  <div class="cart-pop" id="cartPop" role="dialog" aria-label="Your cart" aria-hidden="true">
+    <div class="cp-head">
+      <h3>Your cart <span class="cp-count" id="cpCount">0</span></h3>
+      <div class="cp-tools">
+        <button class="cp-clear" id="cpClear" type="button">Clear</button>
+        <button class="cp-x" id="cpClose" type="button" aria-label="Close cart">&times;</button>
+      </div>
+    </div>
+    <p class="cart-toast" id="cpLive" role="status" aria-live="polite"></p>
+    <p class="cp-empty" id="cpEmpty">Your cart is empty. Add a dish to get started.</p>
+    <div class="cp-body" id="cpBody">
+      <ul class="cp-list" id="cpList"></ul>
+      <div class="cp-pop" id="cpPopWrap">
+        <h4>Popular with your order</h4>
+        <ul class="cp-sug" id="cpSug"></ul>
+      </div>
+      <dl class="cp-sum">
+        <div><dt>Subtotal</dt><dd id="cpSub">Rs 0</dd></div>
+        <div><dt id="cpTaxL">Tax</dt><dd id="cpTax">Rs 0</dd></div>
+        <div class="tot"><dt>Total</dt><dd id="cpTotal">Rs 0</dd></div>
+      </dl>
+      <div class="cp-deal" id="cpDeal">
+        <p id="cpDealMsg"></p>
+        <div class="cp-bar"><i id="cpBar"></i></div>
+      </div>
+      <div class="cp-actions">
+        <button class="btn line" id="cpMore" type="button">+ Add more items</button>
+        <button class="btn solid" id="cpOrder" type="button">Order by email</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+<section class="hero menu-hero" id="top">
+  <!-- Replace this image path with your own background image -->
+  <img class="hero-bg"
+       src="images/menu.jpg"
+       alt=""
+       aria-hidden="true"
+       onerror="this.remove()">
+
+  <div class="hero-in menu-hero-layout">
+    <div class="menu-hero-copy">
+      <span class="tag">Our Menu</span>
+
+      <h1>Taste the fire. Crave every bite.</h1>
+
+      <p class="lead">
+        From sizzling tikka and smoky seekh kebabs to blistered naan and
+        slow-cooked karahi, every dish is fired fresh in our clay oven
+        with hand-ground spices.
+        <b>Pick your favourites and build your feast.</b>
+      </p>
+
+      <div class="cta">
+        <a href="#categories" class="btn solid">Explore the menu</a>
+      </div>
+    </div>
+
+    <div class="hero-stats" aria-label="Menu highlights">
+      <div class="hero-stat">
+        <b id="statTotal">50</b>
+        <span>Total dishes</span>
+      </div>
+
+      <div class="hero-stat">
+        <b id="statSpecial">5</b>
+        <span>Chef’s specials</span>
+      </div>
+
+      <div class="hero-stat">
+        <b>Clay oven</b>
+        <span>Hand-ground spices · Fired fresh daily</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="menugrid" id="categories">
+      <small>TASTE OF TANDOORI</small>
+      <h2>Choose your category</h2>
+      <div class="rule"></div>
+<div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+        <input id="q" type="search" placeholder="Search dishes, e.g. tikka, naan, biryani" aria-label="Search dishes" autocomplete="off">
+        <button id="qClear" type="button" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <div class="cats" id="cats" role="group" aria-label="Dish categories"></div>
+      <div class="cat-head">
+        <h3 id="catTitle">All dishes</h3>
+        <p id="catDesc"></p>
+      </div>
+      <p class="res" id="resCount" role="status"></p>
+      <div class="mg" id="mg"></div>
+      <p class="none" id="none" hidden>No dishes match your search. Try another word or category.</p>
+    </section>
+    <section class="contact" id="contact">
+      <div class="c-info">
+        <small>CONTACT US</small>
+        <h2>Let&rsquo;s talk food</h2>
+        <div class="rule"></div>
+        <p>Have a question, want to book a table or plan a family gathering? Send us a message and we&rsquo;ll get back
+          to you soon.</p>
+        <div class="contact-photo"><img src="images/contact (2).jpeg" alt="A beautiful view of our restaurant"
+            onerror="this.remove()"></div>
+      </div>
+      <form class="c-form" id="cform">
+        <div class="two">
+          <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Message<textarea name="msg" required></textarea></label>
+        <button class="btn solid" type="submit">Send message</button>
+        <p class="c-note" id="cnote" role="status"></p>
+      </form>
+    </section>
+
+    <section class="c-band">
+      <div class="c-card">
+        <div><b>Address</b><span>Gulberg, Lahore, Punjab</span></div>
+        <div><b>Phone</b><a href="tel:+923001234567">0300 123 4567</a></div>
+        <div><b>Email</b><a href="mailto:hello@tandoorihouse.com">hello@tandoorihouse.com</a></div>
+        <div><b>Opening hours</b><span>Every day, 12 pm &ndash; 12 am</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ft">
+      <div>
+        <a href="index.html#home" class="logo" aria-label="Tandoori House home">
+          <svg viewBox="0 0 28 34" fill="none" aria-hidden="true">
+            <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
+            <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
+          </svg>
+          <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+        </a>
+        <p>Juicy kebabs, smoky tikka and fresh naan from our traditional clay oven, served with a warm welcome.</p>
+        <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a></div>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li><b>Address</b><br>Gulberg, Lahore, Punjab</li>
+          <li><b>Phone</b><br><a href="tel:+923001234567">0300 123 4567</a></li>
+          <li><b>Email</b><br><a href="mailto:hello@tandoorihouse.com">hello@tandoorihouse.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Opening hours</h4>
+        <ul>
+          <li><b>Every day</b><br>12 pm – 12 am</li>
+          <li>Dine in · Takeaway · Delivery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>&copy; 2026 Tandoori House. All rights reserved.</span><span>Fired in clay, made with
+        love.</span></div>
+  </footer>
+  <script src="menu.js"></script>
+
+</body>
+
+</html>

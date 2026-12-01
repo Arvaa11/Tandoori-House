@@ -1,0 +1,279 @@
+/* Reservation page only. Nav, buttons, cart card and footer come from style.css, pages.css and cart.css */
+
+/* ===== One picture behind the hero AND the form (same style as the other pages) =====
+   Put your photo at images/reservation-hero.jpg. It stays still while the page scrolls over it. */
+.rs-wrap {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 25%, #8b1e32, var(--bg) 70%)
+}
+
+.rs-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  clip-path: inset(0);
+  pointer-events: none
+}
+
+.rs-bg img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(.5)
+}
+
+.rs-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(44, 7, 16, .25), rgba(44, 7, 16, .65))
+}
+
+/* ===== Hero ===== */
+.rs-hero {
+  min-height: 74vh;
+  min-height: 74svh;
+  padding: 128px 20px 84px;
+  background: none
+}
+
+.rs-hero h1 {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(2.3rem, 5.4vw, 4.5rem);
+  line-height: 1.08
+}
+
+.rs-hero h1 em {
+  font-style: italic;
+  color: var(--text)
+}
+
+.rs-hero .lead {
+  max-width: 640px
+}
+
+.rs-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none
+}
+
+.rs-facts li {
+  padding: 7px 18px;
+  border: 1px solid rgba(217, 178, 76, .65);
+  border-radius: 99px;
+  background: rgba(60, 10, 22, .45);
+  font-size: .9rem;
+  color: var(--yellow)
+}
+
+/* ===== Heading + picture (left) and form (right) ===== */
+.rs-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(36px, 6vw, 90px);
+  align-items: center;
+  padding: 40px max(clamp(18px, 4vw, 56px), calc((100% - 1168px) / 2)) 110px
+}
+
+.rs-side {
+  text-align: center
+}
+
+.rs-side h2 {
+  margin: 0 0 40px;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--yellow);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .6)
+}
+
+.rs-photo {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto
+}
+
+.rs-photo::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 2px solid var(--yellow);
+  border-radius: 200px 200px 24px 24px
+}
+
+.rs-photo .pic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 3px solid var(--yellow);
+  border-radius: 200px 200px 24px 24px;
+  background: linear-gradient(#8b1e32, #2f0a13);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .5)
+}
+
+.rs-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.rs-photo figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 10px 22px;
+  border-radius: 99px;
+  background: var(--mustard);
+  color: #1a1204;
+  font-size: .95rem;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .4)
+}
+
+/* Form card */
+.rs-card {
+  padding: 42px 38px;
+  color-scheme: light;
+  border: 1px solid rgba(217, 178, 76, .8);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #fffaf0, #f5eacb);
+  color: var(--ink);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .5)
+}
+
+.rs-label {
+  font-size: .78rem;
+  letter-spacing: .3em;
+  color: var(--gold-d)
+}
+
+.rs-card h3 {
+  margin: 8px 0 24px;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.1;
+  color: var(--maroon)
+}
+
+.rs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px
+}
+
+.fld {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: .9rem;
+  color: var(--gold-d)
+}
+
+.fld input,
+.fld select {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(107, 20, 38, .35);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1rem 'Marcellus', Georgia, serif;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s
+}
+
+.fld input::placeholder {
+  color: #86695c
+}
+
+.fld input:focus,
+.fld select:focus {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 4px rgba(107, 20, 38, .15)
+}
+
+.fld input.bad,
+.fld select.bad {
+  border-color: #a11a1a;
+  box-shadow: 0 0 0 3px rgba(161, 26, 26, .15)
+}
+
+.rs-hint {
+  margin: -4px 0 20px;
+  font-size: .88rem;
+  line-height: 1.6;
+  color: #5b4037
+}
+
+.rs-card .btn {
+  width: 100%
+}
+
+.rs-note {
+  min-height: 1.3em;
+  margin: 14px 0 0;
+  font-size: .95rem;
+  line-height: 1.5;
+  color: var(--green)
+}
+
+.rs-note.err {
+  color: #a11a1a
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1000px) {
+  .rs-stage {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding-bottom: 90px
+  }
+
+  .rs-photo {
+    width: min(78vw, 320px)
+  }
+
+  .rs-side h2 {
+    margin-bottom: 34px
+  }
+}
+
+@media (max-width:860px) {
+  .rs-hero {
+    padding: 108px 18px 64px
+  }
+}
+
+@media (max-width:560px) {
+  .rs-row {
+    grid-template-columns: 1fr;
+    gap: 0
+  }
+
+  .rs-card {
+    padding: 30px 22px
+  }
+
+  .rs-hero .cta .btn {
+    width: 100%
+  }
+}

@@ -1,0 +1,114 @@
+/* Shared by the About, Reviews and Contact pages (sections, bigger buttons) */
+/* ===== Bigger buttons for the main calls to action ===== */
+.btn.big {
+    min-height: 58px;
+    padding: 0 38px;
+    font-size: 1.05rem
+}
+
+.btn svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.light .btn {
+    --b-bg: var(--maroon);
+    --b-fg: var(--text);
+    --b-bd: var(--maroon);
+    --b-hbg: #8b1e32;
+    --b-hfg: #fff
+}
+
+.light .btn:focus-visible {
+    outline-color: var(--maroon)
+}
+
+/* ===== Shared section layout ===== */
+.sec {
+    padding: 96px max(clamp(18px, 4vw, 56px), calc((100% - 1168px) / 2))
+}
+
+.light {
+    background: var(--cream);
+    color: var(--ink)
+}
+
+.deep {
+    background: var(--b-bg);
+    color: var(--text)
+}
+
+.sec-head {
+    max-width: 720px;
+    margin: 0 auto 52px;
+    text-align: center
+}
+
+.sec-head small,
+.faq-side small,
+.reserve small {
+    font-size: .78rem;
+    letter-spacing: .3em;
+    color: var(--yellow)
+}
+
+.sec-head h2,
+.faq-side h2,
+.reserve h2 {
+    margin: 12px 0 8px;
+    font-size: clamp(2rem, 4.4vw, 3.3rem);
+    line-height: 1.1;
+    color: var(--yellow)
+}
+
+.sec-head h2 em,
+.faq-side h2 em,
+.reserve h2 em {
+    font-style: italic;
+    color: var(--text)
+}
+
+.sec-head .rule,
+.faq-side .rule {
+    margin: 0 auto 22px
+}
+
+.sec-head p {
+    margin: 0 auto;
+    line-height: 1.8
+}
+
+.light .sec-head small,
+.light .faq-side small {
+    color: var(--gold-d)
+}
+
+.light .sec-head h2,
+.light .faq-side h2 {
+    color: var(--maroon)
+}
+
+.light .sec-head h2 em,
+.light .faq-side h2 em {
+    color: var(--gold-d)
+}
+
+.light .rule {
+    background: var(--gold-d)
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap
+}
