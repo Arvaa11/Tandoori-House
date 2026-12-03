@@ -820,27 +820,24 @@
 
 /* ===== Responsive ===== */
 @media (max-width:1000px) {
-
-  .steps,
   .vals {
     grid-template-columns: repeat(2, 1fr)
-  }
-
-  .tgrid {
-    grid-template-columns: 1fr;
-    max-width: 560px;
-    margin: 0 auto;
-    gap: 44px
-  }
-
-  .tcard:nth-child(2) {
-    top: 0
   }
 
   .step:not(:last-child)::before {
     display: none
   }
+
+  .write-wrap {
+    grid-template-columns: 1fr
+  }
+
+  .write-photo {
+    width: min(78vw, 360px);
+    margin-right: 18px
+  }
 }
+
 
 @media (max-width:860px) {
   .ab-hero {

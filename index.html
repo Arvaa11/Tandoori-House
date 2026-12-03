@@ -137,38 +137,58 @@
         <h2>Discover Our Specialties</h2>
       </div>
       <div class="feature" id="feature">
-        <div class="plate-wrap">
-          <div class="plate" id="plate"></div>
-        </div>
-        <div class="info-side">
-          <span class="idx" id="idx"></span>
-          <h3 class="dname" id="dname"></h3>
-          <p class="ddesc" id="ddesc"></p>
-          <div class="chips" id="chips"></div>
-          <div class="sp-cta">
-            <span class="price" id="price"></span>
-            <button class="btn solid" id="addMain" type="button"><span class="lbl">Add to Cart</span><span
-                class="btn-arrow" aria-hidden="true">+</span></button>
-            <a href="#menu-list" class="btn line"><span>Explore Full Menu</span><span class="btn-arrow"
-                aria-hidden="true">→</span></a>
+        <div class="feature-left">
+          <div class="info-side">
+            <span class="idx" id="idx"></span>
+            <h3 class="dname" id="dname"></h3>
+            <p class="ddesc" id="ddesc"></p>
+            <div class="chips" id="chips"></div>
+            <div class="sp-cta">
+              <span class="price" id="price"></span>
+              <button class="btn solid" id="addMain" type="button"><span class="lbl">Add to Cart</span><span
+                  class="btn-arrow" aria-hidden="true">+</span></button>
+              <a href="#menu-list" class="btn line"><span>Explore Full Menu</span><span class="btn-arrow"
+                  aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <div class="plate-wrap">
+            <div class="plate" id="plate"></div>
+          </div>
+        </div>
+        <div class="feature-right">
           <small class="more">More specialties</small>
           <div class="sp-list" id="list"></div>
         </div>
       </div>
+      <!-- Mobile dish preview modal -->
+    <div class="sp-modal" id="spModal" role="dialog" aria-modal="true" aria-labelledby="spModalName" aria-hidden="true">
+      <div class="sp-modal-backdrop" id="spModalBackdrop"></div>
+      <div class="sp-modal-card">
+        <button class="sp-modal-close" id="spModalClose" type="button" aria-label="Close preview">&times;</button>
+        <div class="sp-modal-pic" id="spModalPic"></div>
+        <h3 class="sp-modal-name" id="spModalName"></h3>
+        <p class="sp-modal-desc" id="spModalDesc"></p>
+        <div class="chips sp-modal-chips" id="spModalChips"></div>
+        <div class="sp-modal-foot">
+          <span class="sp-modal-price" id="spModalPrice"></span>
+          <button class="btn solid" id="spModalAdd" type="button"><span class="lbl">Add to Cart</span><span class="btn-arrow" aria-hidden="true">+</span></button>
+        </div>
+      </div>
+    </div>
     </section>
 
-    <section class="menugrid" id="menu-list">
+<section class="menugrid" id="menu-list">
       <small>TASTE OF TANDOORI</small>
       <h2>From our menu</h2>
       <div class="rule"></div>
+      <div class="mg-cats" id="mgCats" role="tablist" aria-label="Menu categories"></div>
       <div class="mg" id="mg"></div>
       <div class="mg-cta">
-        <button class="btn line more-btn" id="mgMore" type="button">Show more dishes</button>
-        <a href="#menu" class="btn solid">View menu</a>
+        <a href="menu.html" class="btn solid">Explore Full Menu</a>
       </div>
     </section>
 
+    
     <section class="about" id="about">
       <div class="hist">
         <small>OUR STORY</small>
@@ -191,7 +211,7 @@
       </figure>
     </section>
 
-        <section class="c-band">
+    <section class="c-band">
       <div class="c-card">
         <div><b>Address</b><span>Gulberg, Lahore, Punjab</span></div>
         <div><b>Phone</b><a href="tel:+923001234567">0300 123 4567</a></div>
@@ -221,9 +241,6 @@
         <p class="c-note" id="cnote" role="status"></p>
       </form>
     </section>
-      
-
-
 
   </main>
 

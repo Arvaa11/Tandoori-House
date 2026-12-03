@@ -167,30 +167,38 @@
   outline-offset: 3px
 }
 
-/* Categories: one row, swipe on small screens */
+/* ===== Category pills: stay visible while scrolling, swipe on phones ===== */
 .cats {
+  position: sticky;
+  top: var(--header-h, 72px);
+  /* set --header-h to your real header height */
+  z-index: 20;
   display: flex;
   flex-wrap: nowrap;
   justify-content: flex-start;
   gap: 12px;
   width: 100%;
   margin: 0 0 34px;
-  padding: 8px 4px 14px;
+  padding: 10px 4px 14px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--yellow) transparent
+  scrollbar-width: none;
+  /* fades into the cream section so cards slide under it nicely */
+  background: linear-gradient(var(--cream, #f5eacb) 75%, rgba(245, 234, 203, 0))
 }
 
 .cats::-webkit-scrollbar {
-  height: 5px
+  display: none
 }
 
-.cats::-webkit-scrollbar-thumb {
-  background: var(--yellow);
-  border-radius: 20px
+@media (min-width:900px) {
+  .cats {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible
+  }
 }
 
 .cat {
@@ -209,7 +217,7 @@
   font: 400 1rem/1 'Marcellus', Georgia, serif;
   letter-spacing: .04em;
   cursor: pointer;
-  transition: background .2s, color .2s, transform .2s
+  transition: background .2s, color .2s, box-shadow .2s
 }
 
 .cat span {
@@ -218,13 +226,13 @@
 }
 
 .cat:hover {
-  background: rgba(107, 20, 38, .1);
-  transform: translateY(-2px)
+  background: rgba(107, 20, 38, .1)
 }
 
 .cat.on {
   background: var(--maroon);
-  color: var(--text)
+  color: var(--text);
+  box-shadow: 0 8px 18px rgba(107, 20, 38, .3)
 }
 
 .cat.on span {
@@ -239,6 +247,16 @@
   margin: 0 0 6px;
   font-size: clamp(1.4rem, 2.6vw, 2rem);
   color: var(--maroon)
+}
+
+.cat-head h3::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: var(--mustard)
 }
 
 .cat-head p {
@@ -258,109 +276,252 @@
   color: var(--maroon)
 }
 
-/* On wide screens the grid is 3 columns with room on both sides for the detail cards */
-@media (min-width:1360px) {
-  .mg {
-    max-width: 840px;
-    margin: 0 auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr))
-  }
+/* ===== Grid: the detail card now opens on top of its dish, so no side room is needed ===== */
+.mg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-auto-flow: dense;
+  /* lets the wide special cards sit without leaving gaps */
+  gap: 34px 26px;
+  max-width: 1168px;
+  margin: 0 auto
 }
 
-/* ===== Cards + the detail card that opens beside them ===== */
+.mi.hide {
+  display: none
+}
+
+/* ===== Dish card: cream paper, thin gold border, photo on top ===== */
 .mi {
   position: relative;
-  overflow: visible;
-  z-index: 1
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(217, 178, 76, .75);
+  border-radius: 22px;
+  background: linear-gradient(160deg, #fffdf6, #fbf3dc);
+  color: var(--ink);
+  box-shadow: 0 10px 26px rgba(59, 13, 24, .16);
+  transition: box-shadow .3s, border-color .3s
 }
 
 .mi:hover,
-.mi:focus-within,
-.mi.show {
-  z-index: 30
+.mi:focus-within {
+  border-color: var(--yellow);
+  box-shadow: 0 18px 40px rgba(59, 13, 24, .28)
 }
 
-.mi-badge {
+/* Photo frame: same shape for every dish */
+.mi-pic {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 21px 21px 0 0;
+  /* shimmer shows only while a photo loads */
+  background: linear-gradient(110deg, #e9dcb5 30%, #f7eed2 50%, #e9dcb5 70%) 0 0 / 200% 100%;
+  animation: mi-shimmer 1.6s linear infinite
+}
+
+/* dish has no photo (file missing): plain maroon, no endless shimmer */
+.mi-pic:not(:has(img)) {
+  animation: none;
+  background: linear-gradient(#8b1e32, #2f0a13)
+}
+
+.mi-pic img {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 2;
-  padding: 3px 10px;
-  border-radius: 99px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.06) contrast(1.03);
+  transition: transform .6s ease
+}
+
+.mi:hover .mi-pic img {
+  transform: scale(1.06)
+}
+
+.mi-pic::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(transparent, rgba(44, 7, 16, .38));
+  pointer-events: none
+}
+
+@keyframes mi-shimmer {
+  to {
+    background-position: -200% 0
+  }
+}
+
+/* Name, spice, price */
+.mi-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px 20px 20px
+}
+
+.mi-body h3 {
+  margin: 0;
+  padding-right: 52px;
+  /* room for the round + button */
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--maroon)
+}
+
+.mi-body .pr {
+  font-size: 1.05rem;
+  color: var(--cream)
+}
+
+/* Spice level flames (JS adds .mi-spice) */
+.mi-spice {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: .8rem;
+  color: #5b4037
+}
+
+.mi-spice i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: rgba(107, 20, 38, .18)
+}
+
+.mi-spice i.on {
+  background: #b3261e
+}
+
+.mi-spice em {
+  margin-left: 4px;
+  font-style: normal
+}
+
+/* Round gold + button sitting on the photo edge. Stays clickable above the detail card. */
+.mi .mi-add {
+  position: absolute;
+  top: -24px;
+  right: 18px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 3px solid #fffdf6;
+  border-radius: 50%;
   background: var(--mustard);
   color: #1a1204;
-  font-size: .72rem;
-  letter-spacing: .04em
+  font-size: 0;
+  /* hides the words "Add to cart" / "Added" */
+  line-height: 0;
+  letter-spacing: 0;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .3);
+  transition: transform .2s, background .2s
 }
 
-.mi-detail {
+.mi .mi-add::before {
+  content: "+";
+  font: 400 1.7rem/1 'Marcellus', Georgia, serif
+}
+
+.mi .mi-add:hover {
+  transform: scale(1.1)
+}
+
+.mi .mi-add:focus-visible {
+  outline: 3px solid var(--maroon);
+  outline-offset: 2px
+}
+
+.mi .mi-add.done {
+  background: #2f7d4f;
+  color: #fff
+}
+
+.mi .mi-add.done::before {
+  content: "\2713";
+  font-size: 1.4rem
+}
+
+/* Chef's special: gold ribbon */
+.mi-badge {
   position: absolute;
-  top: 0;
-  left: calc(100% + 14px);
-  z-index: 60;
+  top: 14px;
+  left: 0;
+  z-index: 3;
+  padding: 6px 16px 6px 14px;
+  border-radius: 0 99px 99px 0;
+  background: var(--mustard);
+  color: #1a1204;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3)
+}
+
+.mi-badge::before {
+  content: "\2605";
+  margin-right: 6px
+}
+
+/* Specials are wider on large screens (JS adds class "special") */
+@media (min-width:900px) {
+  .mg .mi.special {
+    grid-column: span 2
+  }
+
+  .mg .mi.special .mi-pic {
+    aspect-ratio: 16 / 9
+  }
+
+  .mg .mi.special h3 {
+    font-size: 1.5rem
+  }
+}
+
+/* ===== Detail card: opens in the centre of its dish card ===== */
+.mi .mi-detail {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 9px;
-  width: 270px;
+  width: min(270px, calc(100vw - 20px));
   padding: 16px;
-  border: 1px solid rgba(107, 20, 38, .2);
+  border: 1px solid var(--yellow);
   border-radius: 16px;
   background: var(--cream);
   color: var(--ink);
-  box-shadow: 0 18px 44px rgba(35, 5, 13, .3);
-  --slide: -10px;
+  box-shadow: 0 24px 52px rgba(35, 5, 13, .45);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateX(calc(var(--nudge, 0px) + var(--slide)));
+  /* --nudge (set by menu.js) slides it back in when the dish is at the screen edge */
+  transform: translate(calc(-50% + var(--nudge, 0px)), -50%) scale(.95);
   transition: opacity .22s ease, transform .22s ease, visibility .22s ease
-}
-
-.mi-detail::before {
-  content: "";
-  position: absolute;
-  top: 30px;
-  left: -7px;
-  width: 12px;
-  height: 12px;
-  background: var(--cream);
-  border-left: 1px solid rgba(107, 20, 38, .2);
-  border-bottom: 1px solid rgba(107, 20, 38, .2);
-  transform: rotate(45deg)
-}
-
-.mi.side-l .mi-detail {
-  left: auto;
-  right: calc(100% + 14px);
-  --slide: 10px
-}
-
-.mi.side-l .mi-detail::before {
-  left: auto;
-  right: -7px;
-  transform: rotate(225deg)
-}
-
-.mi.side-b .mi-detail {
-  top: calc(100% + 8px);
-  left: 0;
-  right: auto;
-  width: min(270px, calc(100vw - 40px));
-  --slide: 0px
-}
-
-.mi.side-b .mi-detail::before,
-.mi-detail.nudged::before {
-  display: none
 }
 
 .mi:hover .mi-detail,
 .mi:focus-within .mi-detail,
 .mi.show .mi-detail {
-  --slide: 0px;
   opacity: 1;
   visibility: visible;
-  pointer-events: auto
+  transform: translate(calc(-50% + var(--nudge, 0px)), -50%) scale(1)
 }
 
 .mi-detail-label {
@@ -430,10 +591,39 @@
   .hero-stat:last-child {
     border-bottom: 0
   }
+
+  .mg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 14px
+  }
+
+  .mi-body {
+    padding: 26px 12px 14px
+  }
+
+  .mi-body h3 {
+    font-size: 1.02rem;
+    padding-right: 0
+  }
+
+  .mi .mi-add {
+    right: 10px;
+    width: 42px;
+    height: 42px;
+    top: -21px
+  }
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .mi-detail {
+
+  .mi-pic {
+    animation: none
+  }
+
+  .mi-pic img,
+  .mi .mi-add,
+  .mi-detail,
+  .cat {
     transition: none
   }
 }

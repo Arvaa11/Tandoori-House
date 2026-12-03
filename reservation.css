@@ -89,9 +89,6 @@
   padding: 40px max(clamp(18px, 4vw, 56px), calc((100% - 1168px) / 2)) 110px
 }
 
-.rs-side {
-  text-align: center
-}
 
 .rs-side h2 {
   margin: 0 0 40px;
@@ -101,11 +98,20 @@
   text-shadow: 0 4px 30px rgba(0, 0, 0, .6)
 }
 
+.rs-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;            /* stops the grid column from overflowing on small screens */
+  text-align: center
+}
+
 .rs-photo {
   position: relative;
   width: min(100%, 400px);
   aspect-ratio: 4 / 5;
-  margin: 0 auto
+  margin: 0 auto 30px;     /* extra bottom space for the caption + outline */
+  transform: translateX(-9px)   /* cancels half of the 18px outline offset so the pair looks centered */
 }
 
 .rs-photo::before {
@@ -115,7 +121,6 @@
   border: 2px solid var(--yellow);
   border-radius: 200px 200px 24px 24px
 }
-
 .rs-photo .pic {
   position: absolute;
   inset: 0;
@@ -244,19 +249,24 @@
 @media (max-width:1000px) {
   .rs-stage {
     grid-template-columns: 1fr;
+    justify-items: center;   /* centers the picture column and the form */
     gap: 56px;
     padding-bottom: 90px
   }
 
-  .rs-photo {
-    width: min(78vw, 320px)
+  .rs-side,
+  .rs-card {
+    width: 100%
   }
 
-  .rs-side h2 {
-    margin-bottom: 34px
+  .rs-card {
+    max-width: 640px         /* optional: keeps the form from getting too wide on tablets */
+  }
+
+  .rs-photo {
+    width: min(74vw, 320px)  /* slightly smaller so the outline never touches the screen edge */
   }
 }
-
 @media (max-width:860px) {
   .rs-hero {
     padding: 108px 18px 64px

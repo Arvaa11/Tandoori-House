@@ -335,32 +335,32 @@
 
   /* Where the detail card opens: left-column cards open on the left, right-column cards on the right,
      middle cards on whichever side has more room. If a side has no room it flips, or slides into view. */
-  var FLY_W = 270, GAP = 14, EDGE = 10;
-  function placeDetail(card) {
-    var det = card.querySelector('.mi-detail'); if (!det) return;
-    var r = card.getBoundingClientRect(), vw = document.documentElement.clientWidth, shift = 0;
-    card.classList.remove('side-l', 'side-r', 'side-b');
-    if (vw <= 560) {
-      shift = Math.min(0, vw - EDGE - (r.left + Math.min(FLY_W, vw - 40)));
-      card.classList.add('side-b');
-    } else {
-      var vis = grid.querySelectorAll('.mi:not(.hide)'), idx = Array.prototype.indexOf.call(vis, card),
-        cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, col = idx % cols,
-        roomL = r.left - GAP - EDGE, roomR = vw - r.right - GAP - EDGE,
-        side = cols === 1 ? 'r' : col === 0 ? 'l' : col === cols - 1 ? 'r' : (roomL > roomR ? 'l' : 'r');
-      if (side === 'l' && roomL < FLY_W && roomR >= FLY_W) side = 'r';
-      else if (side === 'r' && roomR < FLY_W && roomL >= FLY_W) side = 'l';
-      var room = side === 'l' ? roomL : roomR;
-      if (room < FLY_W) shift = (FLY_W - room) * (side === 'l' ? 1 : -1);
-      card.classList.add(side === 'l' ? 'side-l' : 'side-r');
-    }
-    det.style.setProperty('--nudge', shift + 'px');
-    det.classList.toggle('nudged', shift !== 0);
-  }
+var FLY_W = 270, EDGE = 10;
+function placeDetail(card) {
+  var det = card.querySelector('.mi-detail'); if (!det) return;
+  var r = card.getBoundingClientRect(),
+      vw = document.documentElement.clientWidth,
+      w = Math.min(FLY_W, vw - EDGE * 2),
+      left = r.left + r.width / 2 - w / 2,   // where the centered card would start
+      shift = 0;
+  if (left < EDGE) shift = EDGE - left;                       // too far left, slide right
+  else if (left + w > vw - EDGE) shift = vw - EDGE - (left + w); // too far right, slide left
+  card.classList.remove('side-l', 'side-r', 'side-b');
+  det.style.setProperty('--nudge', shift + 'px');
+  det.classList.toggle('nudged', shift !== 0);
+}
+function spiceHTML(sp) {
+  var lvl = { Mild: 1, Medium: 2, Hot: 3 }[sp] || 0;
+  if (!lvl) return '';
+  return '<div class="mi-spice" title="Spice: ' + sp + '">' +
+    [1, 2, 3].map(function (n) { return '<i class="' + (n <= lvl ? 'on' : '') + '"></i>' }).join('') +
+    '<em>' + sp + '</em></div>';
+}
 
   M.forEach(function (item) {
     var d = document.createElement('div');
     d.className = 'mi'; d.setAttribute('data-c', item.c); d.setAttribute('data-s', (item.n + ' ' + item.d).toLowerCase());
+    if (item.s) d.classList.add('special');
     d.innerHTML =
       '<div class="mi-pic">' + (item.s ? '<span class="mi-badge">Chef\u2019s special</span>' : '') +
       '<img src="' + item.img + '" alt="' + item.n + '" loading="lazy" onerror="this.remove()"></div>' +
@@ -369,7 +369,8 @@
       '<div class="mi-detail" aria-label="' + item.n + ' details"><span class="mi-detail-label">DISH DETAILS</span>' +
       '<h4>' + item.n + '</h4><p>' + item.d + '</p>' +
       '<div class="mi-detail-tags">' + (item.sp ? '<span>Spice: ' + item.sp + '</span>' : '') + (serves(item.c) ? '<span>' + serves(item.c) + '</span>' : '') + '</div>' +
-      '<div class="mi-detail-price">' + money(item.p) + '</div></div>';
+      '<div class="mi-detail-price">' + money(item.p) + '</div></div>'
+      '<div class="mi-body"><h3>' + item.n + '</h3>' + spiceHTML(item.sp) + '<div class="pr">' + money(item.p) + '</div>' ;
     d.querySelector('.mi-add').addEventListener('click', function (e) {
       e.stopPropagation();
       var b = this; addToCart(item);
